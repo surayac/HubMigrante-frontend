@@ -45,6 +45,7 @@ export default function Profile() {
   const handleDeleteSimulation = (id) => {
     toast.custom((t) => (
       <ConfirmToast
+        id={t.id}
         message="Delete this simulation?"
         onConfirm={async () => {
           setDeletingSimId(id);
@@ -54,16 +55,18 @@ export default function Profile() {
 
             setSimulations((prev) => prev.filter((s) => s.simulationId !== id));
 
-            toast.custom(
+            toast.custom((t) =>
               <MyToast
+                id={t.id}
                 title="Simulation deleted"
                 message="The simulation was removed."
                 type="success"
               />
             );
           } catch (err) {
-            toast.custom(
+            toast.custom((t) =>
               <MyToast
+                id={t.id}
                 title="Error"
                 message="Could not delete the simulation."
                 type="error"
