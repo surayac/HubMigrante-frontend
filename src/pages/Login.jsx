@@ -25,8 +25,9 @@ function Login() {
 
             login(token);
 
-            toast.custom(
+            toast.custom((t) =>
                 <MyToast
+                    id={t.id}
                     title="Welcome back!"
                     message="Authentication successful!"
                     type="success"
@@ -39,8 +40,9 @@ function Login() {
 
 
         } catch (err) {
-            toast.custom(
+            toast.custom((t) =>
                 <MyToast
+                    id={t.id}
                     title="Login failed"
                     message="Incorrect email or password."
                     type="error"

@@ -55,16 +55,18 @@ export default function SimulationForm({ onClose, onSuccess }) {
                 setErrors(mapped);
 
             } else if (backend?.message) {
-                toast.custom(
+                toast.custom((t) =>
                     <MyToast
+                        id={t.id}
                         title="Validation error"
                         message={backend.message}
                         type="error"
                     />
                 );
             } else {
-                toast.custom(
+                toast.custom((t) =>
                     <MyToast
+                        id={t.id}
                         title="Unexpected error"
                         message="Something went wrong. Try again."
                         type="error"

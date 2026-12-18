@@ -10,14 +10,16 @@ export default function DeleteAccountButton() {
   const handleDelete = () => {
     toast.custom((t) => (
       <ConfirmToast
+        id={t.id}
         message="Are you sure you want to delete your account?"
         onConfirm={async () => {
           try {
             await deleteMyUser();
             logout();
 
-            toast.custom(
+            toast.custom((t) =>
               <MyToast
+                id={t.id}
                 title="Account deleted"
                 message="Your account was removed successfully."
                 type="success"
@@ -31,8 +33,9 @@ export default function DeleteAccountButton() {
           } catch (err) {
             console.error("Error deleting account:", err);
 
-            toast.custom(
+            toast.custom((t) =>
               <MyToast
+                id={t.id}
                 title="Deletion failed"
                 message="Could not delete your account."
                 type="error"
