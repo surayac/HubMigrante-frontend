@@ -1,5 +1,8 @@
 import { ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import barcelonaImg from '../../assets/img/image1.png';
+import airplaneImg from '../../assets/img/image2.png';
+import sagradaFamiliaImg from '../../assets/img/image3.png';
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -27,17 +30,17 @@ export default function Hero() {
 
       <section className="flex flex-wrap justify-center items-center gap-3 mb-6">
         <img
-          src="/src/assets/img/image1.png"
+          src={barcelonaImg}
           alt="View of Barcelona from the Mountain"
           className="w-50 h-50 object-cover shadow-md transition-all duration-300 transform 
           hover:scale-105 filter grayscale hover:grayscale-0 cursor-pointer"        />
         <img
-          src="/src/assets/img/image2.png"
+          src={airplaneImg}
           alt="View from the airplane window"
           className="w-50 h-50 object-cover shadow-md transition-all duration-300 transform 
           hover:scale-105 filter grayscale hover:grayscale-0 cursor-pointer"        />
         <img
-          src="/src/assets/img/image3.png"
+          src={sagradaFamiliaImg}
           alt="View of Sagrada Familia by night"
           className="w-50 h-50 object-cover shadow-md transition-all duration-300 transform 
           hover:scale-105 filter grayscale hover:grayscale-0 cursor-pointer"        />
