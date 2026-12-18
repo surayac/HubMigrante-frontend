@@ -19,8 +19,9 @@ export default function EditProfileForm({ user, onClose, onSuccess = () => {} })
                 password: password || null
             });
 
-            toast.custom(
+            toast.custom((t) =>
                 <MyToast
+                    id={t.id}
                     title="Profile updated"
                     message="Your information was saved successfully."
                     type="success"
@@ -31,8 +32,9 @@ export default function EditProfileForm({ user, onClose, onSuccess = () => {} })
            // navigate("/profile", { replace: true });
         } catch (err) {
             console.error("Error updating profile:", err);
-            toast.custom(
+            toast.custom((t) =>
                 <MyToast
+                    id={t.id}
                     title="Update failed"
                     message="Could not update your profile."
                     type="error"

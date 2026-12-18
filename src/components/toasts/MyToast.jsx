@@ -1,18 +1,8 @@
 import React from "react";
 import { X } from "lucide-react";
 import toast from "react-hot-toast";
-import { useEffect } from "react";
 
-function MyToast({ title, message, type = "success", duration = 1000  }) {
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      toast.dismiss();
-    }, duration);
-
-    return () => clearTimeout(timer);
-  }, [duration]);
-  
+function MyToast({ id, title, message, type = "success" }) {
   return (
     <div
       className={`
@@ -36,7 +26,8 @@ function MyToast({ title, message, type = "success", duration = 1000  }) {
           </div>
 
           <button
-            onClick={() => toast.dismiss()}
+            onClick={() => toast.dismiss(id)}
+            aria-label="Close"
             className="ml-4 flex-shrink-0 text-gray-400 hover:text-gray-600"
           >
             <X size={18} />
