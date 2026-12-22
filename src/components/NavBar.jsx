@@ -1,6 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const linkClass =
+  "text-ink font-medium text-sm md:text-base hover:text-brand transition-colors cursor-pointer";
+
+const buttonClass =
+  "bg-ink text-white font-medium text-sm md:text-base px-4 py-2 rounded-lg hover:bg-brand transition-colors cursor-pointer";
+
 export default function NavBar() {
   const { token, logout } = useAuth();
   const navigate = useNavigate();
@@ -11,50 +17,37 @@ export default function NavBar() {
   };
 
   return (
-    <nav className="w-screen fixed top-0 left-0 bg-gray-900 z-50">
-      <div className="flex items-center justify-between px-6 md:px-10 py-4 h-[50px]">
+    <nav className="w-screen fixed top-0 left-0 bg-white border-b border-brand-soft z-50">
+      <div className="flex items-center justify-between px-6 md:px-10 h-[50px]">
 
-        <Link to="/" className="flex items-center gap-1">
-          <span className="text-4xl md:text-3xl font-heading font-bold tracking-tight">
-            <span className="text-[#4C92E7]">H</span>
-            <span className="text-[#FFFFFF]">M</span>
+        <Link to="/" aria-label="HubMigrante home">
+          <span className="font-display font-extrabold text-2xl md:text-[28px] tracking-tight text-ink">
+            <span className="text-brand-mid">HUB</span>Migrante
           </span>
         </Link>
 
-        <div className="flex items-center gap-3 md:gap-5">
+        <div className="flex items-center gap-4 md:gap-6">
 
           {!token && (
             <>
-              <Link
-                to="/login"
-                className="text-white font-bold text-sm md:text-base hover:text-[#4C92E7] transition-colors cursor-pointer"
-              >
-                LOGIN
+              <Link to="/login" className={linkClass}>
+                Log in
               </Link>
 
-              <Link
-                to="/register"
-                className="text-white font-bold text-sm md:text-base hover:text-[#4C92E7] transition-colors cursor-pointer"
-              >
-                REGISTER
+              <Link to="/register" className={buttonClass}>
+                Create account
               </Link>
             </>
           )}
 
           {token && (
             <>
-              <Link
-                to="/profile"
-                className="text-white font-bold text-sm md:text-base hover:text-[#4C92E7] transition-colors cursor-pointer"
-              >
-                PROFILE
+              <Link to="/profile" className={linkClass}>
+                My profile
               </Link>
 
-              <button
-                onClick={handleLogout}
-                className="text-white font-bold text-sm md:text-base hover:text-red-400 transition-colors cursor-pointer"
-              >
-                LOGOUT
+              <button onClick={handleLogout} className={buttonClass}>
+                Log out
               </button>
             </>
           )}

@@ -118,7 +118,7 @@ export default function Profile() {
 
           <button
             onClick={() => navigate("/simulation")}
-            className="mt-8 bg-gray-900 text-white px-7 py-3 rounded-xl font-medium shadow-md transition-all hover:scale-105 hover:bg-gray-800 cursor-pointer mx-auto"
+            className="mt-8 bg-brand text-white px-7 py-3 rounded-lg font-semibold transition-colors hover:bg-brand-dark cursor-pointer mx-auto"
           >
             Create Simulation
           </button>

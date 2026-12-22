@@ -94,7 +94,7 @@ function Login() {
                 <section className="flex justify-between mt-4 gap-4">
                     <button
                         type="submit"
-                        className="flex-1 bg-gray-900 text-white font-semibold py-2 rounded-lg hover:bg-gray-600 transition cursor-pointer"
+                        className="flex-1 bg-brand text-white font-semibold py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
                     >
                         Login
                     </button>
