@@ -12,14 +12,14 @@ export default function ProfileHeader({ user, onEdit, onLogout }) {
       <div className="flex gap-3 mt-6">
         <button
           onClick={onEdit}
-          className="bg-gray-900 text-white px-6 py-2 rounded-xl font-medium shadow-md transition hover:bg-gray-800 flex items-center gap-2 cursor-pointer"
+          className="bg-brand text-white px-6 py-2 rounded-lg font-semibold transition-colors hover:bg-brand-dark flex items-center gap-2 cursor-pointer"
         >
           <Edit size={18} /> Edit Profile
         </button>
 
         <button
           onClick={onLogout}
-          className="bg-red-600 text-white px-5 py-2 rounded-xl font-medium shadow-md transition hover:bg-red-700 flex items-center gap-2 cursor-pointer"
+          className="bg-red-600 text-white px-5 py-2 rounded-lg font-semibold transition-colors hover:bg-red-700 flex items-center gap-2 cursor-pointer"
         >
           <LogOut size={18} /> Logout
         </button>

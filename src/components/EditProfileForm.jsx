@@ -82,14 +82,14 @@ export default function EditProfileForm({ user, onClose, onSuccess = () => {} })
                 <section className="flex gap-4 mt-4 justify-center">
                     <button
                         onClick={handleSubmit}
-                        className="bg-gray-900 text-white px-6 py-2 rounded-xl hover:bg-gray-800 cursor-pointer"
+                        className="bg-brand text-white font-semibold px-6 py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
                     >
                         Save
                     </button>
 
                     <button
                         onClick={onClose}
-                        className="bg-gray-300 text-gray-800 px-6 py-2 rounded-xl hover:bg-gray-400 cursor-pointer"
+                        className="bg-white text-ink font-semibold px-6 py-2 rounded-lg border-2 border-ink hover:bg-brand-pale transition-colors cursor-pointer"
                     >
                         Cancel
                     </button>
