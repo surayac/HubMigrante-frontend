@@ -63,7 +63,7 @@ export default function Profile() {
                 type="success"
               />
             );
-          } catch (err) {
+          } catch {
             toast.custom((t) =>
               <MyToast
                 id={t.id}
