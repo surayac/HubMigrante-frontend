@@ -78,7 +78,7 @@ export default function Profile() {
           }
         }}
       />
-    ));
+    ), { duration: Infinity });
   };
 
   if (!token) return <p className="text-center mt-10">You are not logged in.</p>;

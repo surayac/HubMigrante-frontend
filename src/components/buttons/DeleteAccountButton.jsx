@@ -44,7 +44,7 @@ export default function DeleteAccountButton() {
           }
         }}
       />
-    ));
+    ), { duration: Infinity });
   };
 
   return (
