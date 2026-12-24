@@ -12,6 +12,7 @@ describe("SimulationForm", () => {
     let onSuccessMock;
 
     beforeEach(() => {
+        createSimulation.mockReset();
         onCloseMock = vi.fn();
         onSuccessMock = vi.fn();
     });
@@ -103,6 +104,26 @@ describe("SimulationForm", () => {
                 enrollmentConfirmed: null,
                 montlyIncome: "4000",
             });
+        });
+    });
+
+    it("saves only once when the button is clicked twice", async () => {
+        let finishRequest;
+        createSimulation.mockReturnValue(new Promise((resolve) => { finishRequest = resolve; }));
+
+        render(<SimulationForm onClose={onCloseMock} onSuccess={onSuccessMock} />);
+
+        const saveButton = screen.getByRole("button", { name: "Save Simulation" });
+        fireEvent.click(saveButton);
+        fireEvent.click(saveButton);
+
+        expect(createSimulation).toHaveBeenCalledTimes(1);
+        expect(screen.getByRole("button", { name: "Saving..." })).toBeDisabled();
+
+        finishRequest({});
+
+        await waitFor(() => {
+            expect(screen.getByRole("button", { name: "Save Simulation" })).toBeEnabled();
         });
     });
 
