@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import api from "../services/ApiUser";
 import { registerUser } from "../services/UserService";
 import toast from "react-hot-toast";
 
