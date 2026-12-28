@@ -49,3 +49,33 @@ describe("Hero", () => {
         expect(screen.getByText("Simulator page")).toBeInTheDocument();
     });
 });
+
+describe("Hero doors and preview", () => {
+    beforeEach(() => {
+        localStorage.clear();
+    });
+
+    it("opens the simulator path from the visa door", () => {
+        renderHero();
+
+        fireEvent.click(screen.getByRole("button", { name: /not sure which visa/i }));
+
+        expect(screen.getByText("Register page")).toBeInTheDocument();
+    });
+
+    it("marks the other two doors as coming soon and not clickable", () => {
+        renderHero();
+
+        expect(screen.getAllByText("Coming soon")).toHaveLength(2);
+        expect(screen.getByText("Already know your visa?").closest("button, a")).toBeNull();
+        expect(screen.getByText("Just arrived in Spain?").closest("button, a")).toBeNull();
+    });
+
+    it("labels the checklist as a preview", () => {
+        renderHero();
+
+        const preview = screen.getByRole("region", { name: "Your next steps" });
+        expect(preview).toHaveTextContent("Preview");
+        expect(preview).toHaveTextContent("Proof of income");
+    });
+});

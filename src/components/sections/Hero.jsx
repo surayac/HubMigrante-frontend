@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import StepsPreview from './StepsPreview';
+import StartDoors from './StartDoors';
 import barcelonaImg from '../../assets/img/image1.png';
 import airplaneImg from '../../assets/img/image2.png';
 import sagradaFamiliaImg from '../../assets/img/image3.png';
@@ -51,15 +53,23 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-3">
-          {photos.map((photo) => (
-            <img
-              key={photo.alt}
-              src={photo.src}
-              alt={photo.alt}
-              className="w-full h-36 md:h-44 object-cover rounded-lg"
-            />
-          ))}
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-3 gap-3">
+            {photos.map((photo) => (
+              <img
+                key={photo.alt}
+                src={photo.src}
+                alt={photo.alt}
+                className="w-full h-28 md:h-36 object-cover rounded-lg"
+              />
+            ))}
+          </div>
+
+          <StepsPreview />
+        </div>
+
+        <div className="lg:col-span-2">
+          <StartDoors onStart={handleStart} />
         </div>
 
       </div>
