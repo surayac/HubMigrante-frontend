@@ -14,6 +14,7 @@ export default function SimulationForm({ onClose, onSuccess }) {
     });
 
     const [errors, setErrors] = useState({});
+    const [saving, setSaving] = useState(false);
 
     const handleChange = (field, value) => {
         setForm({ ...form, [field]: value });
@@ -22,6 +23,9 @@ export default function SimulationForm({ onClose, onSuccess }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (saving) return;
+
+        setSaving(true);
         setErrors({});
 
         try {
@@ -75,7 +79,10 @@ export default function SimulationForm({ onClose, onSuccess }) {
                     />
                 );
             }
-        }    };
+        } finally {
+            setSaving(false);
+        }
+    };
 
     return (
         <section
@@ -196,9 +203,10 @@ export default function SimulationForm({ onClose, onSuccess }) {
 
                     <button
                         type="submit"
-                        className="bg-brand text-white font-semibold px-6 py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
+                        disabled={saving}
+                        className="bg-brand text-white font-semibold px-6 py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                        Save Simulation
+                        {saving ? "Saving..." : "Save Simulation"}
                     </button>
 
                     <button
