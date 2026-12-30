@@ -8,7 +8,7 @@ export default function ConfirmToast({ id, message, onConfirm }) {
             <div className="flex justify-center gap-3">
                 <button
                     onClick={() => toast.dismiss(id)}
-                    className="px-3 py-1 rounded-md bg-gray-300 text-gray-800 hover:bg-gray-400 cursor-pointer"
+                    className="px-3 py-1 rounded-md bg-white text-ink border-2 border-ink hover:bg-brand-pale cursor-pointer"
                 >
                     Cancel
                 </button>

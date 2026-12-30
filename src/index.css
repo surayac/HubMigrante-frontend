@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0c2f2d;
+  --color-muted: #3b5553;
+  --color-brand: #0f5c57;
+  --color-brand-dark: #0a3f3b;
+  --color-brand-mid: #1c7a6f;
+  --color-brand-pale: #e4f1ee;
+  --color-brand-soft: #d5e9e4;
+  --color-sand: #dcc39a;
+  --color-sand-soft: #f3ead9;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink font-sans;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}

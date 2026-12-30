@@ -30,7 +30,7 @@ export default function ResultModal({ open, onClose, data }) {
 
                 <button
                     onClick={onClose}
-                    className="mt-6 w-full bg-gray-900 text-white py-3 rounded-xl hover:bg-gray-800 transition cursor-pointer"
+                    className="mt-6 w-full bg-brand text-white font-semibold py-3 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
                 >
                     Close
                 </button>

@@ -2,22 +2,25 @@ import { useState } from "react";
 import { updateMyUser } from "../services/UserService";
 import toast from "react-hot-toast";
 import MyToast from "./toasts/MyToast";
-import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function EditProfileForm({ user, onClose, onSuccess = () => {} }) {
-    const navigate = useNavigate();
-
     const [name, setName] = useState(user?.name || "");
     const [email, setEmail] = useState(user?.email || "");
     const [password, setPassword] = useState("");
+    const { login } = useAuth();
 
     const handleSubmit = async () => {
         try {
-            const updatedUser = await updateMyUser({
+            const { token, ...updatedUser } = await updateMyUser({
                 name,
                 email,
                 password: password || null
             });
+
+            if (token) {
+                login(token);
+            }
 
             toast.custom((t) =>
                 <MyToast
@@ -32,11 +35,16 @@ export default function EditProfileForm({ user, onClose, onSuccess = () => {} })
            // navigate("/profile", { replace: true });
         } catch (err) {
             console.error("Error updating profile:", err);
+            // A 401 already logged the user out with its own message.
+            if (err.response?.status === 401) return;
+
+            const data = err.response?.data;
+            const reason = data?.message || data?.errors?.join(" ") || "Could not update your profile.";
             toast.custom((t) =>
                 <MyToast
                     id={t.id}
                     title="Update failed"
-                    message="Could not update your profile."
+                    message={reason}
                     type="error"
                 />
             );
@@ -82,14 +90,14 @@ export default function EditProfileForm({ user, onClose, onSuccess = () => {} })
                 <section className="flex gap-4 mt-4 justify-center">
                     <button
                         onClick={handleSubmit}
-                        className="bg-gray-900 text-white px-6 py-2 rounded-xl hover:bg-gray-800 cursor-pointer"
+                        className="bg-brand text-white font-semibold px-6 py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
                     >
                         Save
                     </button>
 
                     <button
                         onClick={onClose}
-                        className="bg-gray-300 text-gray-800 px-6 py-2 rounded-xl hover:bg-gray-400 cursor-pointer"
+                        className="bg-white text-ink font-semibold px-6 py-2 rounded-lg border-2 border-ink hover:bg-brand-pale transition-colors cursor-pointer"
                     >
                         Cancel
                     </button>

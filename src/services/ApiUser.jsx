@@ -4,6 +4,12 @@ const api = axios.create({
   baseURL: "http://localhost:8080/",
 });
 
+let handleSessionExpired = () => {};
+
+export function onSessionExpired(handler) {
+  handleSessionExpired = handler;
+}
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
 
@@ -13,5 +19,19 @@ api.interceptors.request.use((config) => {
 
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const sentToken = error.config?.headers?.Authorization;
+
+    if (status === 401 && sentToken) {
+      handleSessionExpired();
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 export default api;

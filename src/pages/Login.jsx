@@ -10,7 +10,6 @@ function Login() {
     const { login } = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -39,7 +38,7 @@ function Login() {
             }, 1200);
 
 
-        } catch (err) {
+        } catch {
             toast.custom((t) =>
                 <MyToast
                     id={t.id}
@@ -61,10 +60,6 @@ function Login() {
                 <h2
                     id="login-title"
                     className="text-3xl font-bold text-center text-gray-800">Login</h2>
-
-                {error && (
-                    <p aria-live="assertive" className="text-red-500 text-center font-medium">{error}</p>
-                )}
 
                 <div className="flex flex-col space-y-2">
                     <label htmlFor="email" className="text-sm font-medium text-gray-700">Email</label>
@@ -94,7 +89,7 @@ function Login() {
                 <section className="flex justify-between mt-4 gap-4">
                     <button
                         type="submit"
-                        className="flex-1 bg-gray-900 text-white font-semibold py-2 rounded-lg hover:bg-gray-600 transition cursor-pointer"
+                        className="flex-1 bg-brand text-white font-semibold py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
                     >
                         Login
                     </button>

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import api from "../services/ApiUser";
 import { registerUser } from "../services/UserService";
 import toast from "react-hot-toast";
 
@@ -99,7 +98,7 @@ function Register() {
                     <button
                         type="submit"
                         href="/register"
-                        className="flex-1 text-center bg-gray-900 text-white font-semibold py-2 rounded-lg hover:bg-[#4C92E7] text-black transition cursor-pointer"
+                        className="flex-1 text-center bg-brand text-white font-semibold py-2 rounded-lg hover:bg-brand-dark transition-colors cursor-pointer"
                     >
                         Register
                     </button>
