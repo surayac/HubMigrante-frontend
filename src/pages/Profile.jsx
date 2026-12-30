@@ -18,6 +18,8 @@ export default function Profile() {
   const [user, setUser] = useState(null);
   const [simulations, setSimulations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const [editing, setEditing] = useState(false);
   const [deletingSimId, setDeletingSimId] = useState(null);
@@ -34,13 +36,21 @@ export default function Profile() {
         const sims = await api.get("/api/v1/simulations/me");
         setUser(u);
         setSimulations(sims.data);
+      } catch {
+        setLoadFailed(true);
       } finally {
         setLoading(false);
       }
     }
 
     load();
-  }, [token]);
+  }, [token, attempt]);
+
+  const retryLoad = () => {
+    setLoadFailed(false);
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
 
   const handleDeleteSimulation = (id) => {
     toast.custom((t) => (
@@ -83,6 +93,20 @@ export default function Profile() {
 
   if (!token) return <p className="text-center mt-10">You are not logged in.</p>;
   if (loading) return <p className="text-center mt-10">Loading…</p>;
+
+  if (loadFailed) {
+    return (
+      <section className="flex flex-col items-center gap-4 mt-20 px-6 text-center">
+        <p className="text-gray-700">We couldn't load your profile. Please try again.</p>
+        <button
+          onClick={retryLoad}
+          className="bg-brand text-white px-6 py-2 rounded-lg font-semibold transition-colors hover:bg-brand-dark cursor-pointer"
+        >
+          Try again
+        </button>
+      </section>
+    );
+  }
 
   return (
     <section className="min-h-screen w-full bg-white text-gray-900">
