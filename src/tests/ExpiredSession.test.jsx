@@ -60,7 +60,7 @@ describe("expired session", () => {
     });
 
     it("logs out and sends to login when the backend rejects the token", async () => {
-        respondWith(403);
+        respondWith(401);
 
         renderProfile();
 
@@ -71,6 +71,17 @@ describe("expired session", () => {
 
     it("keeps the user logged in when a request fails for another reason", async () => {
         respondWith(500);
+
+        renderProfile();
+
+        expect(await screen.findByText("Profile page")).toBeInTheDocument();
+        await act(async () => {});
+        expect(screen.queryByText("Login page")).not.toBeInTheDocument();
+        expect(localStorage.getItem("token")).toBe("expired_token");
+    });
+
+    it("keeps the user logged in when the backend says the record isn't theirs", async () => {
+        respondWith(403);
 
         renderProfile();
 

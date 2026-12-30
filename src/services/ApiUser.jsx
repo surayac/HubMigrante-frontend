@@ -26,8 +26,7 @@ api.interceptors.response.use(
     const status = error.response?.status;
     const sentToken = error.config?.headers?.Authorization;
 
-    // The backend answers 403, not 401, when the token has expired.
-    if ((status === 401 || status === 403) && sentToken) {
+    if (status === 401 && sentToken) {
       handleSessionExpired();
     }
 

@@ -2,19 +2,25 @@ import { useState } from "react";
 import { updateMyUser } from "../services/UserService";
 import toast from "react-hot-toast";
 import MyToast from "./toasts/MyToast";
+import { useAuth } from "../context/AuthContext";
 
 export default function EditProfileForm({ user, onClose, onSuccess = () => {} }) {
     const [name, setName] = useState(user?.name || "");
     const [email, setEmail] = useState(user?.email || "");
     const [password, setPassword] = useState("");
+    const { login } = useAuth();
 
     const handleSubmit = async () => {
         try {
-            const updatedUser = await updateMyUser({
+            const { token, ...updatedUser } = await updateMyUser({
                 name,
                 email,
                 password: password || null
             });
+
+            if (token) {
+                login(token);
+            }
 
             toast.custom((t) =>
                 <MyToast
@@ -29,11 +35,16 @@ export default function EditProfileForm({ user, onClose, onSuccess = () => {} })
            // navigate("/profile", { replace: true });
         } catch (err) {
             console.error("Error updating profile:", err);
+            // A 401 already logged the user out with its own message.
+            if (err.response?.status === 401) return;
+
+            const data = err.response?.data;
+            const reason = data?.message || data?.errors?.join(" ") || "Could not update your profile.";
             toast.custom((t) =>
                 <MyToast
                     id={t.id}
                     title="Update failed"
-                    message="Could not update your profile."
+                    message={reason}
                     type="error"
                 />
             );
