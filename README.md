@@ -31,7 +31,7 @@ Powered by a secure **Spring Boot + PostgreSQL** backend with **JWT authenticati
 
 **Frontend Core:** SPA built with **React 19 and Vite 7**
 
-**Styling:** Build with Tailwind CSS 4 con PostCSS with a fully responsive layout and modular components.  
+**Styling:** Built with Tailwind CSS 4 and PostCSS with a fully responsive layout and modular components.  
 
 **Routing:** React Router DOM 7 with public and protected routes.
 
@@ -104,26 +104,37 @@ HUBMIGRANTE-FRONTEND
 
 ## 🚀 Running the Project
 
-### 🧱 Requirementss
-- Node.js ≥ 18  
-- npm instalado  
-- HubMigrante Backend running at: http://localhost:8080
+### 🧱 Requirements
+- Node.js 20.19+ or 22.12+ (required by Vite 7)
+- npm
+- [HubMigrante Backend](https://github.com/surayac/HubMigrante-backend) running at http://localhost:8080
 
 ### ▶️ Start the Development Server
 ```bash
-# 1. Clone repo
-git clone https://github.com/YourUser/HubMigrante-Frontend.git
-
-# 2. Enter directory
-cd HubMigrante-Frontend
-
-# 3. Install dependencies
+git clone https://github.com/surayac/HubMigrante-frontend.git
+cd HubMigrante-frontend
 npm install
-
-# 4. Start dev server
 npm run dev
-
 ```
+
+The app runs at 👉 http://localhost:5173
+
+### 📌 Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `VITE_API_URL` | No | URL of the backend API. Defaults to `http://localhost:8080/` |
+
+To point at another backend, copy `.env.example` to `.env.local` and change it. Vite reads the variable at build time, so set it in the hosting provider's settings before building for production. The backend must also list the frontend's URL in its `ALLOWED_ORIGINS`.
+
+### 🧪 Tests, Lint and Build
+```bash
+npx vitest run      # run the tests once (npm test starts watch mode)
+npm run lint
+npm run build       # production build in dist/
+```
+
+Every pull request runs lint, tests and build on GitHub Actions.
 
 ## 👩‍💻 Contact me
 
